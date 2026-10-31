@@ -14,19 +14,21 @@ There is **no** Git Flow, no `develop`, no `release/*`/`hotfix/*` branches.
 - Short-lived topic branches are optional (only if Lucas asks to isolate risky work); when
   used they merge back into `master`. The default is to commit straight to `master`.
 
-Releases are **requested, not automatic** — a version bump does not by itself create a
-release. A release only happens when explicitly asked for (see below).
+Releases are decided by the agents, not requested: a version bump or a merge does not by itself
+create one, but when a relevant, verified set of changes has accumulated on `master`, evaluate it
+and cut the release without asking (see below).
 
-## Committing After a Task
+## Committing and Pushing (never ask)
 
-Once a requested code change is implemented, verified (typecheck/build), and its docs are
-updated, commit it to `master` without waiting for a separate "commit this" prompt. This is a
-standing instruction — it overrides the general "never commit unless explicitly asked"
-default for this project.
+Never ask "want me to commit?" or "can I push?". Decide and act.
 
-**Do not push anything unless Lucas explicitly says so** (e.g. "pode dar push", "sobe isso").
-Committing to `master` is automatic; pushing is not — he may want several commits to
-accumulate while he tests before anything goes to the remote.
+- **Commit to `master`** whenever a relevant, verified change is complete (typecheck/build
+  pass, docs updated). Skip trivial or half-done states.
+- **Push `master`** right after committing. No confirmation.
+- **Releases** are the only step that needs evaluation: judge whether the accumulated changes
+  justify one (see Release Procedure). If yes, do it end to end, including the push and tag,
+  without asking. If no, leave it.
+- Never add AI/Claude attribution to commits (see CLAUDE.md).
 
 ## Commit Messages (Conventional Commits)
 
@@ -61,7 +63,7 @@ chore: pin esbuild to 0.28.1
 
 ## Release Procedure
 
-Releases are **user-requested**, not automatic. When Lucas asks for a release, use the
+Agents decide when a release is warranted and cut it on their own; the user can also request one. To release, use the
 `release` skill (`.claude/skills/release/`) instead of doing these steps ad hoc — it
 encodes the full sequence below.
 

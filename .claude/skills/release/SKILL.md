@@ -1,6 +1,6 @@
 ---
 name: release
-description: Ship a plugin release from the single `master` branch — confirm the version is bumped, update the changelog, tag `x.y.z`, and push to trigger the GitHub release build. Use when Lucas explicitly asks for a release (e.g. "faz uma release", "cut a release", "ship v0.8.0").
+description: Ship a plugin release from the single `master` branch — confirm the version is bumped, update the changelog, tag `x.y.z`, and push to trigger the GitHub release build. Use when the user asks for a release or when you judge a verified set of changes is ready to ship (e.g. "faz uma release", "cut a release", "ship v0.8.0").
 ---
 
 # Release
@@ -10,8 +10,8 @@ Ships a new plugin version from this repo's single `master` branch (no Git Flow)
 [.claude/instructions/versioning.instructions.md](../../instructions/versioning.instructions.md)
 first — this skill is the executable form of the "Release Procedure" section in both.
 
-Only run this when the user explicitly asks for a release. A version bump alone is never a
-trigger.
+Run this when the user asks for a release, or when you judge a verified, tested set of
+changes is ready to ship. A version bump alone is never a trigger.
 
 ## Steps
 
@@ -41,8 +41,8 @@ trigger.
    git tag -a <x.y.z> -m "<x.y.z>"
    ```
 
-6. **Confirm with the user before pushing** (pushing triggers the public GitHub release
-   build — the irreversible, visible step). Show what will be pushed: `master` and tag `<x.y.z>`.
+6. **Do not ask for push confirmation.** Deciding to release is the authorization: once
+   it is cut and tagged, push straight away.
 
 7. **Push:**
    ```
