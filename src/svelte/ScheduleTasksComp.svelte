@@ -103,8 +103,16 @@
     const dueLabel = (task: Task): string =>
         task.due ? window.moment(task.due).format("ddd, MMM D") : "";
 
+    // A fetch asked for while one is in flight (e.g. the restored config arriving while
+    // the mount fetch still runs with the default one) reruns once that one ends,
+    // instead of being dropped and leaving the stale result on screen.
+    let refetchPending = false;
+
     const getTasks = async (source = "unknown") => {
-        if (loading) return;
+        if (loading) {
+            refetchPending = true;
+            return;
+        }
         loading = true;
         try {
             loggedIn = settingsAreCompleteAndLoggedIn(plugin, false);
@@ -126,6 +134,10 @@
             console.error(`[tasks-schedule] getTasks(${source}) failed`, err);
         } finally {
             loading = false;
+            if (refetchPending) {
+                refetchPending = false;
+                getTasks("pending");
+            }
         }
     };
 

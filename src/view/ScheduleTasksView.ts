@@ -52,7 +52,10 @@ export class ScheduleTasksView extends ItemView {
 				: DEFAULT_CONFIG.listIds,
 			showCompleted: state?.showCompleted ?? DEFAULT_CONFIG.showCompleted,
 		};
+		// Obsidian restores state after onOpen, so the component already fetched with
+		// the default config (all lists): refetch with the restored one.
 		this.schedule?.$set({ config: this.config });
+		this.schedule?.refresh();
 		await super.setState(state, result);
 	}
 

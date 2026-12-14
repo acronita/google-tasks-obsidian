@@ -2,6 +2,16 @@
 
 Running log of what this fork diverged from upstream `obsidian-google-tasks`.
 
+## 2.0.2 — 2026-12-14
+
+- fix: a schedule view's saved task list filter is applied again after reopening
+  Obsidian. The view mounted and fetched with the default config (all lists) before
+  Obsidian restored its state, and the restored filter never triggered a new fetch, so
+  every view showed all tasks. `setState` now refetches, and a fetch requested while
+  another is in flight reruns afterwards instead of being dropped (this also covered
+  filter changes made during a background poll). Files: `src/view/ScheduleTasksView.ts`,
+  `src/svelte/ScheduleTasksComp.svelte`.
+
 ## 2.0.1 — 2026-07-27
 
 - fix: changing a task's list/category in the edit modal is now applied. The modal had
